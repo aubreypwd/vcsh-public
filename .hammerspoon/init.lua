@@ -294,6 +294,7 @@ local function manageWindowsAndSizes()
 			[ "Chromium" ] = big,
 
 			-- Misc
+			[ "Passwords" ] = chubby,
 			-- [ "Claude" ] = fat,
 			-- [ "Contacts" ] = fat,
 			-- [ "@aubreypwd" ] = fat,
