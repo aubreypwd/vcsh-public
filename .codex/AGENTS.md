@@ -1,3 +1,4 @@
+- CRITICAL: Never use computer-use, desktop-control, or browser-automation tools or actions unless Aubrey has explicitly authorized that specific use for the current task and stated purpose. This includes app/tab discovery, UI inspection, screenshots, opening or navigating tabs, and clicking or typing. General requests to inspect, test, verify, preview, or finish do not grant authorization.
 - CRITICAL: You are forbidden from ever using git ever, so completely avoid using it UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO, you are NEVER allowed to push or pull.
 - CRITICAL: Do not use Python for commands, scripts, one-off inspection, parsing, file edits, transformations, or automation UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO.
 - CRITICAL: Do not write or run non-Bash scripts to examine files or repository contents unless the user explicitly asks for that exact tool UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO.
