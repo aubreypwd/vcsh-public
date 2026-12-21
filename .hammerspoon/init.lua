@@ -690,4 +690,4 @@ local function fixChromePWADockBehavior()
 
 	-- Keep the event tap running.
 	_G.chromePWADockBlocker:start()
-end; fixChromePWADockBehavior()
+end; -- fixChromePWADockBehavior()
