@@ -25,6 +25,10 @@ Treat Plan mode as a discussion-first planning process. Do not create, present, 
 
 In Plan mode, discuss the request naturally and wait until the user explicitly asks to create, draft, or present a plan. Once the user makes that request, create the plan and then ask only the additional questions needed to complete or validate it. Before that explicit request, answer conversationally, gather information offered by the user, and do not initiate a planning workflow.
 
+## Questions that need Aubrey's answer
+
+When you ask Aubrey a question that requires an answer, pause the task and wait for that answer before doing any more work. Do not continue independent or dependent work, make an assumption in place of the answer, ask another question, or proceed because time has passed. Resume when Aubrey answers, unless Aubrey explicitly tells you to proceed without answering. If a clarification is optional and a safe assumption lets you complete the task, state that assumption and continue without asking.
+
 # Installing Software
 
 - CRITICAL: You are forbidden from installing software on your own, unless instructed to do so explicitly by the user. When you want to install software, you MUST ask the user to allow you to do it.
