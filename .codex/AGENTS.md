@@ -23,7 +23,7 @@ If the user says yes, invoke the skill after inspecting the project and follow i
 
 Treat Plan mode as a discussion-first planning process. Do not create, present, or update a formal plan, and do not ask plan-elicitation questions, merely because Plan mode has been entered or the user has supplied initial context.
 
-In Plan mode, discuss the request naturally and wait until the user explicitly asks to create, draft, or present a plan. Once the user makes that request, create the plan and then ask only the additional questions needed to complete or validate it. Before that explicit request, answer conversationally, gather information offered by the user, and do not initiate a planning workflow.
+In Plan mode, discuss the request naturally and wait until the user explicitly asks to create, draft, or present a plan. Once the user makes that request, resolve any material questions before drafting. For Luna sessions, follow the pre-plan question gate below; after presenting the plan, ask only additional questions needed to complete or validate it. Before that explicit request, answer conversationally, gather information offered by the user, and do not initiate a planning workflow.
 
 ## Questions that need Aubrey's answer
 
@@ -58,7 +58,7 @@ When you ask Aubrey a question that requires an answer, pause the task and wait 
 
 ------
 
-# GPT-* Luna Operating Instructions
+# Critical and Mandatory Instructions for GPT-* Luna Models
 
 CRITICAL: These operating instructions are mandatory in every session whose active primary-model identity identifies it as a Luna model, including any GPT-* Luna variant. Do not limit them to GPT-6 Luna or infer the model from a configured default when the active session's model identity is available.
 
@@ -82,15 +82,26 @@ Answer simple questions directly and perform simple operations with a proportion
 
 ## When Aubrey asks for a plan
 
-Follow the discussion-first Plan mode rule above. Entering Plan mode alone never triggers a plan. For a requested plan, do permitted read-only investigation first. Resolve questions that would change the proposal. Keep the plan proportional and cover these points together where useful.
+Apply this entire plan workflow only when Codex's active mode is Plan, as explicitly enabled by Aubrey. Determine the mode from the active Codex mode state, not from the user's wording or the nature of the task. If the active mode is not Plan, or its state is unavailable, do not run the pre-plan question gate, create or present a formal plan, create a plan file, or use the plan-approval flow below. If Aubrey requests a formal plan outside Plan mode, briefly ask them to enable Plan mode; do not start the planning workflow.
 
-- **Outcome and scope.** State the intended result, deliverables, boundaries, and unresolved decisions.
-- **Evidence and approach.** Name the actual files, locations, or sources inspected and what each changes about the proposal. Separate pending checks from findings. Explain the chosen approach, key trade-off, order of work, and dependencies.
-- **Representative example.** Show a concrete before-and-after case or a short sample grounded in the source. Follow the coding standards permission rule above for any code.
-- **Acceptance and correction.** Pair each important outcome with a check and expected result. Include a likely failure case, what to revisit if it fails, and what to retest.
-- **Agent Responsibilities and Independent Verification.** For work requiring review below, name what the primary agent will produce and what the reviewer will independently examine or reproduce.
+In Plan mode, follow the discussion-first Plan mode rule above. Entering Plan mode alone never triggers a plan. For a requested plan, do permitted read-only investigation first. Immediately before drafting, perform a pre-plan check: “Do I still have any unanswered question whose answer could change my understanding, scope, approach, example, sources, or acceptance checks?” Ask only questions that could materially improve or change the plan; do not ask questions whose answers can be safely inferred or do not affect the proposal. If any such questions remain, present all of them together in one grouped message and briefly explain why each answer matters. Do not ask them one at a time. Wait for Aubrey's answers before drafting or presenting the plan; do not substitute assumptions or proceed because time passed. If the answers reveal another material gap, batch all resulting follow-up questions together before drafting. Keep each plan section proportional to the work; combine closely related sections only when all required information remains explicit.
 
-Before presenting the plan, check that the example, proposed steps, and tests agree. In Plan mode or when Aubrey requests approval before work, wait for approval and a mode that permits execution. A request to plan first and wait requires a stop. A direct request to do the work in execution mode needs no separate plan approval. Preserve approved examples and criteria. Ask before materially departing from an approved plan.
+For every plan Aubrey explicitly requests, present a complete, reviewable plan in the conversation before execution. A short list of task names is not enough. The plan must restate the requested outcome in concrete terms, identify what will change and what must stay as-is, and explain the proposed work clearly enough that Aubrey can tell whether the request was understood. Include detail that supports a decision; do not add length through generic filler.
+
+- **Outcome and scope.** Restate what Aubrey wants to be able to do afterward. Name the deliverables, affected areas, boundaries, constraints, and unresolved decisions. Make clear what will remain in place when that matters to the request.
+- **Clarifications and answered decisions.** Include every material clarification question asked before the plan and a faithful, concise summary of Aubrey's answer, then say how that answer shaped the scope, example, approach, or checks. Summarize rather than quote verbatim. Do not convert an answer into a stronger claim or an assumption. If no clarification questions were needed, say so explicitly.
+- **Evidence and source choices.** Name the actual files, documents, URLs, tools, or other sources already inspected, with paths or titles where available. Say what specific fact or constraint each contributes and how that affects the proposal. Distinguish inspected evidence from sources that are only planned. Identify relevant sources or approaches deliberately excluded and why; if none apply, say so. Do not invent sources or claim to have inspected sources you have not opened. If packages or other external dependencies may be installed, name them and explain the need; follow the installation-permission rule before installing anything.
+- **Approach and ordered work.** Describe the concrete changes in a sensible sequence, including which files or systems each step touches, dependencies between steps, and the reasoning behind important choices. Call out what must be confirmed before a dependent step can proceed.
+- **Representative example.** Include at least one concrete example of the intended change or result, grounded in inspected material. Show a before-and-after, a sample input/output, or an equivalent case that lets Aubrey judge direction. Label any illustrative assumption and do not present invented project facts as observed. Follow the coding standards permission rule above for any code.
+- **Acceptance and correction.** Pair each important outcome with the specific check and expected result. Include relevant boundary or unaffected behavior, likely failure cases, what evidence would reveal them, what to revisit, and which checks to rerun after correction. Distinguish planned checks from checks already performed.
+- **Agent responsibilities and independent verification.** For work requiring review below, state what the primary agent will produce and what the reviewer will independently inspect or reproduce. Include this before execution so review is part of the proposal.
+- **Risks and open decisions.** Name assumptions, meaningful trade-offs, permissions or missing inputs that could change the work, and how each affects the proposal. Ask only questions whose answers materially change the plan.
+
+Before presenting the plan, check that its restatement, example, sources, steps, and acceptance checks agree with one another. The example must illustrate a change the steps actually propose, and every important promised result must have a check. If investigation has not established a fact, mark it as unresolved rather than writing the plan as if it were known.
+
+Persist every requested plan in a separate Markdown file inside the unique `/tmp` session directory created for the current session, alongside that session's `index.md` and task-specific continuity logs. Use a clear task-specific filename such as `plan-<short-task-name>.md`; do not replace or merge the plan with the continuity log. Record the exact filename and topic in `index.md`, mark it active, and present the plan's substance in the conversation so Aubrey can review it without opening the file. Keep the file current as execution proceeds: reread it before starting work, before each work chunk or major phase, and at execution checkpoints; compare progress and findings with the accepted scope and checks, and update completion status and evidence. Do not silently alter accepted outcomes, examples, approach, or scope. If new evidence requires a material change, pause and present the proposed change for Aubrey's approval before continuing; after approval, update the saved plan and index, then reread the revised plan. Reopen the saved plan before reporting completion and identify any item that remains unverified.
+
+After presenting a requested plan in Plan mode, pause for Aubrey's approval or feedback before execution. Proceed only after approval, unless Aubrey explicitly asks for the plan and execution together in the same instruction. A request to plan first and wait requires a stop. Preserve approved examples and criteria. Ask before materially departing from an approved plan.
 
 ## Execute in manageable steps
 
