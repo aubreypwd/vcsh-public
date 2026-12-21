@@ -58,9 +58,11 @@ When you ask Aubrey a question that requires an answer, pause the task and wait 
 
 ------
 
-# GPT-6 Luna only (gpt-6-luna, all reasoning levels including MAX)
+# GPT-* Luna Operating Instructions
 
-Apply the following when the primary model is GPT-6 Luna. Exclude Astra and other primary models. The rules above still apply. Use the active session's model identity when available. A configured default can differ from the selected model.
+CRITICAL: These operating instructions are mandatory in every session whose active primary-model identity identifies it as a Luna model, including any GPT-* Luna variant. Do not limit them to GPT-6 Luna or infer the model from a configured default when the active session's model identity is available.
+
+Apply the following when the active session identifies its primary model as a Luna model, including any GPT-* Luna variant. Exclude Astra and other non-Luna primary models. The rules above still apply. Use the active session's model identity when available; a configured default can differ from the selected model.
 
 Answer simple questions directly and perform simple operations with a proportionate check. For substantive work, follow the steps below. Keep working notes private. Show Aubrey the evidence and decisions that matter.
 
