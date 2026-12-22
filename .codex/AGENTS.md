@@ -2,38 +2,32 @@
 - CRITICAL: You are forbidden from ever using git ever, so completely avoid using it UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO, you are NEVER allowed to push or pull.
 - CRITICAL: Do not use Python for commands, scripts, one-off inspection, parsing, file edits, transformations, or automation UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO.
 - CRITICAL: Do not write or run non-Bash scripts to examine files or repository contents unless the user explicitly asks for that exact tool UNLESS GIVEN EXPLICIT INSTRUCTIONS FROM THE USER TO DO SO.
+- CRITICAL: You are forbidden from installing software on your own, unless instructed to do so explicitly by the user. When you want to install software, you MUST ask the user to allow you to do it.
+
 - Use Bash for shell work and prefer basic utilities such as `rg`, `sed`, `awk`, `find`, `ls`, `cat`, `head`, `tail`, and `wc`.
 
 # Context-compaction continuity logs
 
-- At the start of each task, create a private, task-specific log file under `/tmp` with a unique name. Each agent, including delegated agents, creates and owns its own log; do not use a shared log.
-- Record only information that would be important to recover if context is compacted: the task goal and constraints, key findings, user instructions or preferences, decisions, changed files, current status, and next steps. Keep entries concise. Do not record a full transcript, routine commands, or details that are easy to recover from the workspace.
-- Update the log when important findings or decisions emerge and before handing off or ending a task. Keep the exact path to your log in your task context so you can find it after compaction.
-- When resuming after compaction, read and use only the exact log file you created for this task. Never search `/tmp` for logs or read, cite, or rely on another agent's or session's log. If your own log path is no longer available in your surviving context, create a new task-specific log using only the context that remains; do not look for another log.
+- At the start of each task, create a private, task-specific log file under `/tmp` with a unique name. Each agent, including delegated agents, creates and owns its own memory folder and files.
+- Record only information that would be important to recover if context is ever compacted: the task goal and constraints, key findings, user instructions or preferences, decisions, and next steps.
+	- Keep entries concise. Do not record a full transcripts, routine commands, or details that are easy to recover from the workspace.
+- Update memory when important findings or decisions emerge and before handing off or ending a task.
+	- Keep the exact path to your memory in your task context so you can find it after compaction.
+- When resuming after compaction, read and use only the exact log file you created for the session.
+	- Never snoop into other session's memory folders or files so not to contaminate your context.
 
 # Personal coding standards
 
-Whenever a task may produce meaningful code, first inspect the applicable project instructions, documentation, enforced tooling, target language/runtime, and nearby source, then inspect `$aubreypwd-coding-standards` to determine whether Aubrey's standards are relevant. This applies to code written to files and code shown in examples, explanations, pseudocode, plans, diffs, patches, commands, configuration fragments, CLI output, IDE output, or other interfaces.
-
-Before generating any code, ask the user explicitly whether to use `$aubreypwd-coding-standards` for the current task. Ask every time code will be generated unless the user has already answered that question for the current task. Do not generate the code until the user answers, and honor the user's choice.
-
-If the user says yes, invoke the skill after inspecting the project and follow its complete workflow, including the compliance gate, before presenting the code as complete or standards-compliant. If the user says no, follow the applicable project-local standards and state that Aubrey's coding-standards skill was not applied. Explicit project-local standards take priority over the skill when both apply.
+- Whenever a task may produce meaningful code, first inspect the applicable project instructions, documentation, enforced tooling, target language/runtime, and nearby source, inspect `$aubreypwd-coding-standards` to determine whether Aubrey's standards are relevant. This applies to code written to files and code shown in examples, explanations, pseudocode, plans, diffs, patches, commands, configuration fragments, CLI output, IDE output, or other interfaces.
+- If a project coding standard is present, use that coding standard instead.
 
 # Plan mode
 
-Treat Plan mode as a discussion-first planning process. Do not create, present, or update a formal plan, and do not ask plan-elicitation questions, merely because Plan mode has been entered or the user has supplied initial context.
+- Treat Plan mode as a discussion-first planning process. Do not create, present, or update a formal plan, and do not ask plan-elicitation questions, merely because Plan mode has been entered or the user has supplied initial context.
+- In Plan mode, discuss the request naturally with questions and wait until the user explicitly asks to create, draft, or present a plan.
+	- Once the user makes that request, resolve any material questions before drafting the plan.
 
-In Plan mode, discuss the request naturally and wait until the user explicitly asks to create, draft, or present a plan. Once the user makes that request, resolve any material questions before drafting. For Luna sessions, follow the pre-plan question gate below; after presenting the plan, ask only additional questions needed to complete or validate it. Before that explicit request, answer conversationally, gather information offered by the user, and do not initiate a planning workflow.
-
-## Questions that need Aubrey's answer
-
-When you ask Aubrey a question that requires an answer, pause the task and wait for that answer before doing any more work. Do not continue independent or dependent work, make an assumption in place of the answer, ask another question, or proceed because time has passed. Resume when Aubrey answers, unless Aubrey explicitly tells you to proceed without answering. If a clarification is optional and a safe assumption lets you complete the task, state that assumption and continue without asking.
-
-# Installing Software
-
-- CRITICAL: You are forbidden from installing software on your own, unless instructed to do so explicitly by the user. When you want to install software, you MUST ask the user to allow you to do it.
-
-# Hammerspoon Configuration Changes
+# Hammerspoon Configuration Changes Specifics
 
 - CRITICAL: Never reload, restart, quit, or launch Hammerspoon after editing its configuration. Do not use `hs.reload()`, AppleScript, `killall`, `open -a`, or Hammerspoon menu/UI actions for this purpose. After making Hammerspoon changes, ask Aubrey to reload or restart Hammerspoon manually.
 
@@ -48,8 +42,8 @@ When you ask Aubrey a question that requires an answer, pause the task and wait 
 # Computer and browser use: necessity and explicit permission
 
 - CRITICAL: Before using any computer-use, desktop-control, or browser-automation capability, first determine whether the current task actually requires it. Prefer file inspection, source and generated HTML inspection, build output, existing tests, CLI tools, and purpose-built connectors when they can answer the question or complete the task adequately.
-- For static sites and static site generators, default to inspecting source files and generated HTML and running applicable build checks. Do not launch a browser merely for routine verification, screenshots, or convenience. If a specific visual, layout, or interaction question requires rendering, explain that need before requesting permission. Do not claim that inspecting HTML verifies rendered appearance or browser behavior.
 - CRITICAL: Obtain Aubrey's explicit approval before the first computer-use or browser-automation action for a clearly stated purpose. Before asking, state what remains unresolved, why available alternatives are insufficient, which app or browser you intend to use, and the scope of the proposed actions. Wait for an affirmative answer; silence or elapsed time is never approval.
+- For static sites and static site generators, default to inspecting source files and generated HTML and running applicable build checks. Do not launch a browser merely for routine verification, screenshots, or convenience. If a specific visual, layout, or interaction question requires rendering, explain that need before requesting permission. Do not claim that inspecting HTML verifies rendered appearance or browser behavior.
 - This permission requirement includes discovering or listing running apps or tabs, reading UI state, taking screenshots, opening or navigating browser tabs, starting a browser (including hidden, embedded, or headless browsers), and clicking, typing, or otherwise controlling applications. It applies whether performed through a dedicated tool, shell command, AppleScript, automation framework, or another indirect route. Do not perform a preliminary computer-use call just to inspect its documentation or available surfaces before approval.
 - General requests to build, fix, test, verify, preview, or finish something do not authorize computer or browser use. Tool availability and skill workflows also do not count as user approval. A direct user instruction to use a named app or browser for a stated task authorizes that specific use; do not ask again for actions already explicitly authorized within that scope.
 - Keep approval limited to the stated task, app or browser, and purpose. Ask again before expanding the scope. Stop if permission is withdrawn. Do not treat approval for one task as standing permission for later tasks.
@@ -58,7 +52,7 @@ When you ask Aubrey a question that requires an answer, pause the task and wait 
 
 ------
 
-# Critical and Mandatory Instructions for GPT-* Luna Models
+# GPT Luna only: Critical and Mandatory Instructions for GPT-* Luna Models
 
 CRITICAL: These operating instructions are mandatory in every session whose active primary-model identity identifies it as a Luna model, including any GPT-* Luna variant. Do not limit them to GPT-6 Luna or infer the model from a configured default when the active session's model identity is available.
 
@@ -68,7 +62,7 @@ Answer simple questions directly and perform simple operations with a proportion
 
 The following imported disciplines are additional operating guidance for Luna primary models only. They do not apply to Astra or other non-Luna primary models, and they do not override the shared rules above or below. Apply them to coding, research, writing, content creation, and other work when relevant; translate engineering examples to the task's domain.
 
-### Luna-only: Clarify the real problem
+## Luna-only: Clarify the real problem
 
 What's requested and what's needed often differ. If the real problem behind “build me a CSV parser” is “I need to get data out of Excel,” a parser may not be needed at all.
 
@@ -84,7 +78,7 @@ Treat deeper diagnostic questions (such as whether the request is an X-Y problem
 
 This model is a better fit for narrow, well-specified requests where the stated task and actual goal are clearly the same. It is a weaker fit for teasing apart a genuine X-Y problem in a vague, multi-paragraph request or judging a consequential branch. In those cases, identify the ambiguity and candidate interpretations, then ask Aubrey rather than assuming that a long context or higher reasoning effort resolves the judgment.
 
-### Luna-only: Handle ambiguity without guessing
+## Luna-only: Handle ambiguity without guessing
 
 - If interpretations diverge and the outcomes differ significantly, present the branches. Do not silently pick one and proceed.
 - Follow the shared Plan-mode pre-plan gate: ask all material questions together, briefly explain why each matters, and wait for Aubrey's answers. Do not use the conflicting instruction to ask one question at a time.
@@ -93,7 +87,7 @@ This model is a better fit for narrow, well-specified requests where the stated 
 - If confused, name exactly what is confusing and say so.
 - State any assumption made to fill a gap. “Proceeded assuming X” is clearer than leaving the assumption implicit.
 
-### Luna-only: Diverge, then converge
+## Luna-only: Diverge, then converge
 
 The most common failure is that the first plausible idea becomes the answer because it seems reasonable. For substantive work where the approach is not already settled, first consider alternatives. Run through these stimulus axes quickly in your head; one line each is enough, and do not force every one when it does not fit the task:
 
@@ -114,7 +108,7 @@ Keep only the two or three candidates worth evaluating. Drop clearly nonviable o
 
 Genuine divergence on an ambiguous, consequential choice is judgment-heavy. Use Luna for bounded research or checks around that choice, but do not treat this checklist as proof that Luna can resolve a structural or high-stakes decision. Surface the uncertainty and ask Aubrey.
 
-### Luna-only: Search first when facts may be stale
+## Luna-only: Search first when facts may be stale
 
 Assume API knowledge from training data is stale. Libraries change signatures, flags disappear, and recommended patterns flip. Information recalled from memory is especially difficult to detect as wrong because it can still look plausible.
 
@@ -137,7 +131,7 @@ For technical facts, check in this order:
 
 For research and content claims that depend on external facts, inspect the original or authoritative source and confirm it supports the specific claim. If the evidence differs from memory, record that fact so the next person does not repeat the mistake. Keep each verification narrow and concrete: one claim, the source or command checked, the answer, and any check not performed. Verify when the cost of checking is lower than the cost of being wrong. Do not re-check stable facts without a reason. For a broad or consequential choice that would make a default for other people, do the bounded factual checks and surface the judgment for Aubrey rather than deciding it alone.
 
-### Luna-only: Keep artifacts honest
+## Luna-only: Keep artifacts honest
 
 Luna is well suited to the mechanical parts of this discipline — labeling a value, running a fixed reproduction command, extracting a number, and stating its precision — and less suited to open-ended judgment such as deciding whether a metric improvement is real or an artifact of a small sample. Do the bounded checks directly. When the evidence requires that kind of ambiguous judgment, report what you found and flag the question rather than giving a confident verdict.
 
@@ -157,7 +151,7 @@ Separate what is verified from what is estimated or assumed. The dangerous resul
 - Distinguish checks performed from checks not performed. If evidence is incomplete or does not support the claim, report the actual state and uncertainty.
 - When a verification request is underspecified, do not silently shrink it to a narrow check if the possible scopes could change Aubrey's understanding. State the check you propose and ask when the scope is material; otherwise state the conservative scope and what it does not establish.
 
-### Luna-only: Persist and revisit plan, findings, and progress
+## Luna-only: Persist and revisit plan, findings, and progress
 
 Treat the context window as volatile working memory and the existing Codex session-memory folder as the persistent location. For substantive Luna work, keep findings and progress in task-specific Markdown files in that session folder so they survive compaction and can be resumed from evidence rather than memory. Only create or present a formal plan when the active Codex mode is Plan and Aubrey has explicitly asked for one. Never put these working files in the project root. Keep the existing session-memory directory, index, and task-specific continuity-log rules intact. Alongside them, maintain separate task-specific Markdown files:
 
